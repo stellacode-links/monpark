@@ -11,7 +11,7 @@ const datefmt=d=>d?new Date(d+'T00:00:00').toLocaleDateString('ja-JP',{year:'num
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
 function linkNav(){nav.innerHTML=sections.map(s=>`<a href="#${s}">${s}</a>`).join('');foot.innerHTML=sections.map(s=>`<a href="#${s}">${s}</a>`).join('');document.getElementById('menuBtn').onclick=()=>nav.classList.toggle('open')}
 function live(r){return r.published&&(!r.publish_at||new Date(r.publish_at)<=new Date())}
-function sorted(s){return all.filter(r=>r.section===s&&live(r)).sort((a,b)=>(s==='SCHEDULE'?a.date||'9999':b.date||'').localeCompare(s==='SCHEDULE'?b.date||'9999':a.date||''))}
+function sorted(s){return all.filter(r=>r.section===s&&live(r)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))}
 function image(url,alt=''){return url?`<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy">`:`<div class="placeholder"></div>`}
 function card(r){return `<article class="news-card" data-id="${r.id}">${image(r.thumbnail||r.image,r.title)}<div class="card-text"><span class="tag">${esc(r.category||r.section)}</span><p class="date">${datefmt(r.date)}</p><p class="card-title">${esc(r.title||r.name)}</p></div></article>`}
 function feature(r){return `<article class="feature-card" data-id="${r.id}">${image(r.image||r.thumbnail,r.title||r.name)}<div class="card-text"><h3>${esc(r.title||r.name)}</h3></div></article>`}
